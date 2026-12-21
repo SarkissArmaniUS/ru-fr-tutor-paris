@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+.dark body {
+  background-color: #0b0b1e;
+  color: #e5e7eb;
+}
+
+.dark .bg-white {
+  background-color: #14142b !important;
+}
+
+.dark .bg-white\/95,
+.dark .bg-white\/90 {
+  background-color: rgba(20, 20, 43, 0.95) !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #101027 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #e5e7eb !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #aeb3c7 !important;
+}
+
+.dark .text-\[\#0c0c4f\] {
+  color: #e8e8ff !important;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #2a2a4a !important;
+}
+
+.dark .shadow-sm {
+  box-shadow: none !important;
+}
+
+@keyframes introOut {
+  0%,
+  65% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.intro-overlay {
+  animation: introOut 1.8s ease forwards;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: riseIn 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay,
+  .rise {
+    animation: none;
+  }
+}
