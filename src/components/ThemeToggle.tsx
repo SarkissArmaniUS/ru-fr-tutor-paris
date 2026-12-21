@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 const EVENT = "themechange";
 
@@ -27,6 +27,18 @@ type ThemeToggleProps = {
 
 export default function ThemeToggle({ label }: ThemeToggleProps) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light");
+
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {
+      saved = null;
+    }
+    const dark = saved === "dark" || (saved === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+    window.dispatchEvent(new Event(EVENT));
+  }, []);
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
