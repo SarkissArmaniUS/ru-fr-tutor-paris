@@ -1,0 +1,211 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import BookingButton from "@/components/BookingButton";
+import JsonLd from "@/components/JsonLd";
+import LevelExplorer from "@/components/LevelExplorer";
+import { design } from "@/config/design";
+import { LESSON_PRICE_EUR } from "@/data/pricing";
+import { site } from "@/data/site";
+import { LEGAL_INFO } from "@/config/legal";
+import { isLocale, localePath } from "@/i18n/config";
+import { alternatesFor, getDictionary } from "@/i18n";
+import { extra } from "@/i18n/extra";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return { alternates: alternatesFor(lang) };
+}
+
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
+  const copy = extra[lang];
+
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: dict.meta.siteName,
+    url: `${site.url}${localePath(lang)}`,
+    description: dict.meta.description,
+    email: site.email,
+    inLanguage: lang,
+    areaServed: { "@type": "City", name: "Paris" },
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: dict.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  const priceText = LESSON_PRICE_EUR > 0 ? `${LESSON_PRICE_EUR} €` : dict.pricing.comingSoon;
+
+  const heroStyle: CSSProperties | undefined = design.withImages
+    ? {
+        backgroundImage:
+          "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }
+    : undefined;
+
+  const aboutStyle: CSSProperties | undefined = design.withImages
+    ? {
+        backgroundImage: "linear-gradient(135deg, #0c0c4f, #7a0000), url(/images/about.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }
+    : undefined;
+
+  const bandStyle: CSSProperties | undefined = design.withImages
+    ? {
+        backgroundImage: "linear-gradient(rgba(12,12,79,0.45), rgba(12,12,79,0.45)), url(/images/band.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }
+    : undefined;
+
+  return (
+    <main className="flex-1">
+      <JsonLd data={organizationJsonLd} />
+      <JsonLd data={faqJsonLd} />
+
+      <section
+        className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]"
+        style={heroStyle}
+      >
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <div className="rise max-w-3xl space-y-7">
+            <p className="inline-flex items-center rounded-full border border-white/30 bg-white/90 px-5 py-2 text-sm font-medium text-slate-700 shadow-sm">
+              {copy.badge}
+            </p>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">{dict.hero.h1}</h1>
+            <p className="max-w-2xl text-lg text-slate-200">{dict.hero.lead}</p>
+            <div className="pt-2">
+              <BookingButton
+                label={dict.hero.cta}
+                preselect="trial"
+                copy={copy.booking}
+                email={LEGAL_INFO.email}
+                className="rounded-lg bg-white px-7 py-3 font-semibold text-[#0c0c4f] hover:bg-slate-100"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#7a0000] px-6 py-14 text-white">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{copy.banner.title}</h2>
+          <p className="mt-4 max-w-3xl text-lg">{copy.banner.text}</p>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-start">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{copy.about.heading}</h2>
+            {design.withImages && (
+              <div className="mt-10 aspect-[4/3] rounded-xl bg-[#0c0c4f]" style={aboutStyle} />
+            )}
+          </div>
+          <div className="space-y-5 text-lg text-slate-700">
+            {copy.about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits" className="scroll-mt-24 bg-slate-50 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.benefits.heading}</h2>
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+            {dict.benefits.items.map((b) => (
+              <li key={b.title} className="rounded-xl border-l-4 border-[#7a0000] bg-white p-6 shadow-sm">
+                <h3 className="text-lg font-semibold text-[#0c0c4f]">{b.title}</h3>
+                <p className="mt-2 text-slate-600">{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="levels" className="scroll-mt-24 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.levels.heading}</h2>
+          <div className="mt-12">
+            <LevelExplorer items={dict.levels.items} copy={copy.levelPreview} />
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="scroll-mt-24 bg-slate-50 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.pricing.heading}</h2>
+          <div className="mt-12 flex items-center justify-between rounded-xl bg-white px-6 py-6 shadow-sm">
+            <span className="text-lg">
+              {dict.pricing.lessonLabel} <span className="text-slate-500">({dict.pricing.unit})</span>
+            </span>
+            <span className="text-xl font-bold text-[#7a0000]">{priceText}</span>
+          </div>
+          <p className="mt-4 text-xs text-slate-500">{dict.pricing.vat}</p>
+        </div>
+      </section>
+
+      <section id="faq" className="scroll-mt-24 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.faq.heading}</h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {dict.faq.items.map((item) => (
+              <details
+                key={item.question}
+                className="group rounded-xl border border-slate-200 bg-white p-6 open:shadow-sm"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-semibold text-[#0c0c4f]">
+                  {item.question}
+                  <span className="text-[#7a0000] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-slate-600">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {design.withImages && <div className="h-[60vh] min-h-[320px] bg-[#0c0c4f]" style={bandStyle} />}
+
+      <section id="contact" className="scroll-mt-24 bg-[#0c0c4f] px-6 py-20 text-white">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{dict.contact.heading}</h2>
+          <p className="mt-4 text-lg text-slate-200">{dict.contact.lead}</p>
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <BookingButton
+              label={copy.booking.trigger}
+              preselect="lesson"
+              copy={copy.booking}
+              email={LEGAL_INFO.email}
+              className="rounded-lg bg-white px-6 py-3 font-semibold text-[#0c0c4f] hover:bg-slate-100"
+            />
+            <a href={`tel:${LEGAL_INFO.phone.replace(/\s/g, "")}`} className="underline">
+              {LEGAL_INFO.phone}
+            </a>
+            <a href={`mailto:${LEGAL_INFO.email}`} className="underline">
+              {LEGAL_INFO.email}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
