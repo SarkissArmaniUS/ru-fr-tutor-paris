@@ -99,7 +99,7 @@ export default function TopBar({ intlLocale, copy }: TopBarProps) {
         </p>
 
         <div className="flex shrink-0 items-center gap-3">
-          <div role="group" aria-label={copy.timeLabel} className="flex rounded-md bg-white/10 p-0.5">
+          <div role="group" aria-label={copy.timeLabel} className="hidden rounded-md bg-white/10 p-0.5 sm:flex">
             {(["paris", "local"] as const).map((key) => (
               <button
                 key={key}
@@ -115,7 +115,7 @@ export default function TopBar({ intlLocale, copy }: TopBarProps) {
             ))}
           </div>
 
-          <span className="font-semibold tabular-nums">{timeText}</span>
+          <span className="hidden font-semibold tabular-nums sm:inline">{timeText}</span>
 
           <div className="relative">
             <button
