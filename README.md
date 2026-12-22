@@ -2,6 +2,8 @@
 
 Landing site for a French tutor in Paris. Static-first, multilingual, with a Paris-time schedule and light/dark theme.
 
+[![QA](https://github.com/SarkissArmaniUS/ru-fr-tutor-paris/actions/workflows/qa.yml/badge.svg)](https://github.com/SarkissArmaniUS/ru-fr-tutor-paris/actions/workflows/qa.yml)
+
 > Deployment: the site will be hosted on Cloudflare in the coming days. Until then, run it locally with the steps below.
 
 ## Features
