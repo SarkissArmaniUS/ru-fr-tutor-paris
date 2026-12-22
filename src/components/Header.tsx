@@ -56,7 +56,7 @@ export default function Header({ lang, siteName, copy, email }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
-        <Link href={home} className={`text-lg font-bold ${brandClass}`}>
+        <Link href={home} className={`min-w-0 truncate text-base font-bold sm:text-lg ${brandClass}`}>
           {siteName.split(" ").slice(0, -1).join(" ")}{" "}
           <span className={transparent ? "text-[#f0a58f]" : "text-[#a8432f]"}>{siteName.split(" ").slice(-1)}</span>
         </Link>
@@ -74,13 +74,15 @@ export default function Header({ lang, siteName, copy, email }: HeaderProps) {
             <LanguageSwitcher current={lang} />
           </div>
           <ThemeToggle label={copy.themeLabel} />
-          <BookingButton
-            label={copy.booking.trigger}
-            preselect="lesson"
-            copy={copy.booking}
-            email={email}
-            className="whitespace-nowrap rounded-lg bg-[#a8432f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#8f3626]"
-          />
+          <div className="hidden sm:block">
+            <BookingButton
+              label={copy.booking.trigger}
+              preselect="lesson"
+              copy={copy.booking}
+              email={email}
+              className="whitespace-nowrap rounded-lg bg-[#a8432f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#8f3626]"
+            />
+          </div>
           <button
             type="button"
             aria-expanded={open}
@@ -108,6 +110,15 @@ export default function Header({ lang, siteName, copy, email }: HeaderProps) {
           </ul>
           <div className="mt-4">
             <LanguageSwitcher current={lang} />
+          </div>
+          <div className="mt-4 sm:hidden" onClick={() => setOpen(false)}>
+            <BookingButton
+              label={copy.booking.trigger}
+              preselect="lesson"
+              copy={copy.booking}
+              email={email}
+              className="w-full rounded-lg bg-[#a8432f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#8f3626]"
+            />
           </div>
         </nav>
       )}
