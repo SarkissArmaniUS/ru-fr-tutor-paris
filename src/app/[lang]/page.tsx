@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import BookingButton from "@/components/BookingButton";
 import ParallaxLayer from "@/components/ParallaxLayer";
+import FloatingReplyCard from "@/components/FloatingReplyCard";
 import JsonLd from "@/components/JsonLd";
 import LevelExplorer from "@/components/LevelExplorer";
 import { design } from "@/config/design";
@@ -100,7 +101,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
           <ParallaxLayer speed={0.25} maxShift={0.25} className="w-full shrink-0 lg:w-80">
-            <div className="rise relative rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
+            <div id="hero-reply-card" className="rise relative rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
             <span aria-hidden className="absolute right-5 top-5 h-3 w-3 rounded-full bg-emerald-400" />
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100">
@@ -136,7 +137,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section id="about" className="px-6 py-20">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-start">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{copy.about.heading}</h2>
@@ -276,6 +277,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
+      <FloatingReplyCard label={copy.replyCard.label} title={copy.replyCard.title} closeLabel={copy.header.close} />
     </main>
   );
 }
