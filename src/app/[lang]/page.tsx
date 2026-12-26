@@ -69,7 +69,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const contactLayerStyle: CSSProperties = {
     top: "-25%",
     bottom: "-25%",
-    backgroundImage: "linear-gradient(rgba(12,12,79,0.5), rgba(12,12,79,0.5)), url(/images/band.jpg)",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
     backgroundSize: "cover",
     backgroundPosition: "center",
   };

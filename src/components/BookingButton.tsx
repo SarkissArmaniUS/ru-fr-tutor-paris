@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import type { BookingCopy } from "@/i18n/extra";
 
 type FormatKey = "trial" | "lesson" | "package";
@@ -52,7 +53,7 @@ export default function BookingButton({ label, preselect, copy, email, className
         {label}
       </button>
 
-      {open && (
+      {open && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c0c4f]/40 p-4"
           onClick={(e) => {
@@ -151,7 +152,8 @@ export default function BookingButton({ label, preselect, copy, email, className
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
