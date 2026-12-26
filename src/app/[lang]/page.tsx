@@ -66,6 +66,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
     : undefined;
 
+  const contactLayerStyle: CSSProperties = {
+    top: "-25%",
+    bottom: "-25%",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.5), rgba(12,12,79,0.5)), url(/images/band.jpg)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+
   const bandLayerStyle: CSSProperties = {
     top: "-25%",
     bottom: "-25%",
@@ -233,7 +241,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section id="faq" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.faq.heading}</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid items-start gap-6 md:grid-cols-2">
             {dict.faq.items.map((item) => (
               <details
                 key={item.question}
@@ -256,17 +264,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       )}
 
-      <section id="contact" className="scroll-mt-24 bg-[#0c0c4f] px-6 py-20 text-white">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{dict.contact.heading}</h2>
-          <p className="mt-4 text-lg text-slate-200">{dict.contact.lead}</p>
+      <section id="contact" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0c0c4f] px-6 py-20 text-white">
+        {design.withImages && (
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={contactLayerStyle} />
+        )}
+        <div className="mx-auto max-w-3xl rounded-2xl bg-white p-8 text-center text-slate-900 shadow-xl sm:p-12">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.contact.heading}</h2>
+          <p className="mt-4 text-lg text-slate-600">{dict.contact.lead}</p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <BookingButton
               label={copy.booking.trigger}
               preselect="lesson"
               copy={copy.booking}
               email={LEGAL_INFO.email}
-              className="rounded-lg bg-white px-6 py-3 font-semibold text-[#0c0c4f] hover:bg-slate-100"
+              className="rounded-lg bg-[#a8432f] px-6 py-3 font-semibold text-white hover:bg-[#8f3626]"
             />
             <a href={`tel:${LEGAL_INFO.phone.replace(/\s/g, "")}`} className="underline">
               {LEGAL_INFO.phone}
