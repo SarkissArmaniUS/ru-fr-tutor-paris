@@ -38,6 +38,16 @@ export interface ExtraCopy {
     teacher: string;
   };
   themeLabel: string;
+  replyCard: { label: string; title: string };
+  levelGuide: {
+    title: string;
+    nextLevelNote: string;
+    trialTitle: string;
+    trialText: string;
+    tableTitle: string;
+    tableHead: [string, string];
+    rows: { goal: string; level: string }[];
+  };
   topBar: {
     paris: string;
     local: string;
@@ -86,6 +96,7 @@ export interface ExtraCopy {
     hint: string;
     play: string;
     playing: string;
+    cta: string;
     samples: Record<LevelCode, { sentence: string; note: string }>;
   };
 }
@@ -102,6 +113,21 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Professeur",
     },
     themeLabel: "Thème clair / sombre",
+    levelGuide: {
+      title: "Quel niveau vous faut-il ?",
+      nextLevelNote: "Le temps pour passer au niveau suivant dépend de vos objectifs, de votre rythme et du temps de pratique. Nous le définissons ensemble.",
+      trialTitle: "Cours d'essai",
+      trialText: "Lors du premier cours, nous parlons de vos objectifs, nous évaluons votre niveau et nous pratiquons ensemble. La durée est confirmée lors de la réservation.",
+      tableTitle: "Quel niveau selon votre objectif ?",
+      tableHead: ["Objectif", "Niveau conseillé"],
+      rows: [
+      { goal: "Voyage et vie quotidienne", level: "A2" },
+      { goal: "Travail et échanges réguliers", level: "B1" },
+      { goal: "Études dans une université francophone", level: "B2" },
+      { goal: "Diplôme DELF B2 ou DALF C1", level: "B2 à C1" },
+      ],
+    },
+    replyCard: { label: "Réservation en ligne", title: "Réponse dans la journée" },
     topBar: {
       paris: "Paris",
       local: "Mon heure",
@@ -181,9 +207,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Bonjour, je souhaite réserver un cours :",
     },
     levelPreview: {
-      hint: "Cliquez sur un niveau pour écouter un exemple de phrase.",
+      hint: "Cliquez sur un niveau pour voir un exemple de phrase.",
       play: "Écouter la prononciation",
       playing: "Lecture…",
+      cta: "Cours d'essai",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Formule de politesse indispensable dans un café." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Le passé composé avec « être » pour les verbes de mouvement." },
@@ -205,6 +232,21 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Teacher",
     },
     themeLabel: "Light / dark theme",
+    levelGuide: {
+      title: "Which level do you need?",
+      nextLevelNote: "How long it takes to move to the next level depends on your goals, your pace and how much you practise. We agree on it together.",
+      trialTitle: "Trial lesson",
+      trialText: "In the first lesson we talk about your goals, check your level and practise together. The duration is confirmed when you book.",
+      tableTitle: "Which level fits your goal?",
+      tableHead: ["Goal", "Suggested level"],
+      rows: [
+      { goal: "Travel and daily life", level: "A2" },
+      { goal: "Work and regular communication", level: "B1" },
+      { goal: "Studying at a French-speaking university", level: "B2" },
+      { goal: "DELF B2 or DALF C1 exam", level: "B2 to C1" },
+      ],
+    },
+    replyCard: { label: "Book online", title: "We reply within the day" },
     topBar: {
       paris: "Paris",
       local: "My time",
@@ -284,9 +326,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Hello, I would like to book a lesson:",
     },
     levelPreview: {
-      hint: "Click a level to hear an example sentence.",
+      hint: "Click a level to see an example sentence.",
       play: "Listen to pronunciation",
       playing: "Playing…",
+      cta: "Trial lesson",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "An essential polite formula in a café." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé with « être » for verbs of movement." },
@@ -308,6 +351,21 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Преподаватель",
     },
     themeLabel: "Светлая / тёмная тема",
+    levelGuide: {
+      title: "Какой уровень вам нужен?",
+      nextLevelNote: "Срок перехода на следующий уровень зависит от целей, темпа и объёма практики. Мы согласуем его вместе.",
+      trialTitle: "Пробный урок",
+      trialText: "На первом занятии мы обсуждаем ваши цели, определяем уровень и практикуемся вместе. Длительность уточняется при записи.",
+      tableTitle: "Какой уровень подходит вашей цели?",
+      tableHead: ["Цель", "Рекомендуемый уровень"],
+      rows: [
+      { goal: "Путешествия и повседневная жизнь", level: "A2" },
+      { goal: "Работа и регулярное общение", level: "B1" },
+      { goal: "Учёба в франкоязычном вузе", level: "B2" },
+      { goal: "Экзамен DELF B2 или DALF C1", level: "B2–C1" },
+      ],
+    },
+    replyCard: { label: "Запись онлайн", title: "Ответим в течение дня" },
     topBar: {
       paris: "Париж",
       local: "Мое время",
@@ -387,9 +445,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Здравствуйте! Хочу записаться на урок:",
     },
     levelPreview: {
-      hint: "Нажмите на уровень, чтобы услышать пример фразы.",
+      hint: "Нажмите на уровень, чтобы увидеть пример фразы.",
       play: "Послушать произношение",
       playing: "Воспроизведение…",
+      cta: "Пробный урок",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Важная вежливая формула в кафе." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé с « être » для глаголов движения." },
@@ -411,6 +470,21 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Викладач",
     },
     themeLabel: "Світла / темна тема",
+    levelGuide: {
+      title: "Який рівень вам потрібен?",
+      nextLevelNote: "Час переходу на наступний рівень залежить від цілей, темпу і обсягу практики. Ми домовляємося про це разом.",
+      trialTitle: "Пробний урок",
+      trialText: "На першому занятті ми обговорюємо ваші цілі, визначаємо рівень і практикуємося разом. Тривалість уточнюється під час запису.",
+      tableTitle: "Який рівень підходить вашій меті?",
+      tableHead: ["Мета", "Рекомендований рівень"],
+      rows: [
+      { goal: "Подорожі та повсякденне життя", level: "A2" },
+      { goal: "Робота і регулярне спілкування", level: "B1" },
+      { goal: "Навчання у франкомовному виші", level: "B2" },
+      { goal: "Іспит DELF B2 або DALF C1", level: "B2–C1" },
+      ],
+    },
+    replyCard: { label: "Запис онлайн", title: "Відповімо протягом дня" },
     topBar: {
       paris: "Париж",
       local: "Мій час",
@@ -490,9 +564,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Вітаю! Хочу записатися на урок:",
     },
     levelPreview: {
-      hint: "Натисніть на рівень, щоб почути приклад фрази.",
+      hint: "Натисніть на рівень, щоб побачити приклад фрази.",
       play: "Послухати вимову",
       playing: "Відтворення…",
+      cta: "Пробний урок",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Важлива ввічлива формула в кав'ярні." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé з « être » для дієслів руху." },

@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import BookingButton from "@/components/BookingButton";
+import ParallaxLayer from "@/components/ParallaxLayer";
+import FloatingReplyCard from "@/components/FloatingReplyCard";
 import JsonLd from "@/components/JsonLd";
 import LevelExplorer from "@/components/LevelExplorer";
 import { design } from "@/config/design";
@@ -48,15 +50,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   const priceText = LESSON_PRICE_EUR > 0 ? `${LESSON_PRICE_EUR} €` : dict.pricing.comingSoon;
 
-  const heroStyle: CSSProperties | undefined = design.withImages
-    ? {
-        backgroundImage:
-          "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }
-    : undefined;
+  const heroLayerStyle: CSSProperties = {
+    top: "-25%",
+    bottom: "-25%",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
 
   const aboutStyle: CSSProperties | undefined = design.withImages
     ? {
@@ -66,25 +66,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
     : undefined;
 
-  const bandStyle: CSSProperties | undefined = design.withImages
-    ? {
-        backgroundImage: "linear-gradient(rgba(12,12,79,0.45), rgba(12,12,79,0.45)), url(/images/band.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }
-    : undefined;
+  const bandLayerStyle: CSSProperties = {
+    top: "-25%",
+    bottom: "-25%",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.45), rgba(12,12,79,0.45)), url(/images/band.jpg)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
 
   return (
     <main className="flex-1">
       <JsonLd data={organizationJsonLd} />
       <JsonLd data={faqJsonLd} />
 
-      <section
-        className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]"
-        style={heroStyle}
-      >
-        <div className="mx-auto w-full max-w-6xl px-6">
+      <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]">
+        {design.withImages && (
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
+        )}
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="rise max-w-3xl space-y-7">
             <p className="inline-flex items-center rounded-full border border-white/30 bg-white/90 px-5 py-2 text-sm font-medium text-slate-700 shadow-sm">
               {copy.badge}
@@ -101,6 +100,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               />
             </div>
           </div>
+          <ParallaxLayer speed={0.25} maxShift={0.25} className="w-full shrink-0 lg:w-80">
+            <div id="hero-reply-card" className="rise relative rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
+            <span aria-hidden className="absolute right-5 top-5 h-3 w-3 rounded-full bg-emerald-400" />
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#8a6a2f"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M3 9h18M8 2v4M16 2v4" />
+                </svg>
+              </div>
+              <div className="min-w-0 pr-6">
+                <p className="text-sm text-slate-500">{copy.replyCard.label}</p>
+                <p className="text-lg font-bold leading-snug">{copy.replyCard.title}</p>
+              </div>
+            </div>
+            </div>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -111,7 +137,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section id="about" className="px-6 py-20">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-start">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{copy.about.heading}</h2>
@@ -150,6 +176,47 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{copy.levelGuide.title}</h2>
+          <div className="mt-12 grid gap-12 lg:grid-cols-2">
+            <div>
+              <h3 className="text-xl font-bold text-[#0c0c4f]">{copy.levelGuide.tableTitle}</h3>
+              <table className="mt-6 w-full overflow-hidden rounded-xl bg-white text-left shadow-sm">
+                <thead className="bg-slate-50 text-sm text-slate-500">
+                  <tr>
+                    <th className="px-5 py-3 font-semibold">{copy.levelGuide.tableHead[0]}</th>
+                    <th className="px-5 py-3 font-semibold">{copy.levelGuide.tableHead[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {copy.levelGuide.rows.map((row) => (
+                    <tr key={row.goal} className="border-t border-slate-200">
+                      <td className="px-5 py-4">{row.goal}</td>
+                      <td className="px-5 py-4 font-bold text-[#7a0000]">{row.level}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-sm text-slate-600">{copy.levelGuide.nextLevelNote}</p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 p-8">
+              <h3 className="text-2xl font-bold text-[#0c0c4f]">{copy.levelGuide.trialTitle}</h3>
+              <p className="mt-4 leading-relaxed text-slate-700">{copy.levelGuide.trialText}</p>
+              <div className="mt-8">
+                <BookingButton
+                  label={copy.booking.trigger}
+                  preselect="trial"
+                  copy={copy.booking}
+                  email={LEGAL_INFO.email}
+                  className="rounded-lg bg-[#a8432f] px-6 py-3 font-semibold text-white hover:bg-[#8f3626]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="scroll-mt-24 bg-slate-50 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.pricing.heading}</h2>
@@ -166,7 +233,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section id="faq" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.faq.heading}</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid items-start gap-6 md:grid-cols-2">
             {dict.faq.items.map((item) => (
               <details
                 key={item.question}
@@ -183,19 +250,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {design.withImages && <div className="h-[60vh] min-h-[320px] bg-[#0c0c4f]" style={bandStyle} />}
-
-      <section id="contact" className="scroll-mt-24 bg-[#0c0c4f] px-6 py-20 text-white">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{dict.contact.heading}</h2>
-          <p className="mt-4 text-lg text-slate-200">{dict.contact.lead}</p>
+      <section id="contact" className="relative isolate flex min-h-[60vh] scroll-mt-24 items-center overflow-hidden bg-[#0c0c4f] px-6 py-20 text-white">
+        {design.withImages && (
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
+        )}
+        <div className="mx-auto w-full max-w-3xl rounded-2xl bg-white p-8 text-center text-slate-900 shadow-xl sm:p-12">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.contact.heading}</h2>
+          <p className="mt-4 text-lg text-slate-600">{dict.contact.lead}</p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <BookingButton
               label={copy.booking.trigger}
               preselect="lesson"
               copy={copy.booking}
               email={LEGAL_INFO.email}
-              className="rounded-lg bg-white px-6 py-3 font-semibold text-[#0c0c4f] hover:bg-slate-100"
+              className="rounded-lg bg-[#a8432f] px-6 py-3 font-semibold text-white hover:bg-[#8f3626]"
             />
             <a href={`tel:${LEGAL_INFO.phone.replace(/\s/g, "")}`} className="underline">
               {LEGAL_INFO.phone}
@@ -206,6 +274,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
+      <FloatingReplyCard label={copy.replyCard.label} title={copy.replyCard.title} closeLabel={copy.header.close} />
     </main>
   );
 }
