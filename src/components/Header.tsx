@@ -56,7 +56,12 @@ export default function Header({ lang, siteName, copy, email }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
-        <Link href={home} className={`min-w-0 truncate text-base font-bold sm:text-lg ${brandClass}`}>
+        <Link
+          href={home}
+          className={`shrink-0 font-bold leading-tight ${
+            transparent ? "max-w-[13rem] text-base sm:text-lg" : "whitespace-nowrap text-sm xl:text-base"
+          } ${brandClass}`}
+        >
           {siteName.split(" ").slice(0, -1).join(" ")}{" "}
           <span className={transparent ? "text-[#f0a58f]" : "text-[#a8432f]"}>{siteName.split(" ").slice(-1)}</span>
         </Link>

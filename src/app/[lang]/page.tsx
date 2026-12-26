@@ -66,14 +66,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
     : undefined;
 
-  const contactLayerStyle: CSSProperties = {
-    top: "-25%",
-    bottom: "-25%",
-    backgroundImage: "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  };
-
   const bandLayerStyle: CSSProperties = {
     top: "-25%",
     bottom: "-25%",
@@ -258,17 +250,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {design.withImages && (
-        <div className="relative isolate h-[60vh] min-h-[320px] overflow-hidden bg-[#0c0c4f]">
-          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
-        </div>
-      )}
-
-      <section id="contact" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0c0c4f] px-6 py-20 text-white">
+      <section id="contact" className="relative isolate flex min-h-[60vh] scroll-mt-24 items-center overflow-hidden bg-[#0c0c4f] px-6 py-20 text-white">
         {design.withImages && (
-          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={contactLayerStyle} />
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
         )}
-        <div className="mx-auto max-w-3xl rounded-2xl bg-white p-8 text-center text-slate-900 shadow-xl sm:p-12">
+        <div className="mx-auto w-full max-w-3xl rounded-2xl bg-white p-8 text-center text-slate-900 shadow-xl sm:p-12">
           <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.contact.heading}</h2>
           <p className="mt-4 text-lg text-slate-600">{dict.contact.lead}</p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
