@@ -175,6 +175,47 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{copy.levelGuide.title}</h2>
+          <div className="mt-12 grid gap-12 lg:grid-cols-2">
+            <div>
+              <h3 className="text-xl font-bold text-[#0c0c4f]">{copy.levelGuide.tableTitle}</h3>
+              <table className="mt-6 w-full overflow-hidden rounded-xl bg-white text-left shadow-sm">
+                <thead className="bg-slate-50 text-sm text-slate-500">
+                  <tr>
+                    <th className="px-5 py-3 font-semibold">{copy.levelGuide.tableHead[0]}</th>
+                    <th className="px-5 py-3 font-semibold">{copy.levelGuide.tableHead[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {copy.levelGuide.rows.map((row) => (
+                    <tr key={row.goal} className="border-t border-slate-200">
+                      <td className="px-5 py-4">{row.goal}</td>
+                      <td className="px-5 py-4 font-bold text-[#7a0000]">{row.level}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-sm text-slate-600">{copy.levelGuide.nextLevelNote}</p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 p-8">
+              <h3 className="text-2xl font-bold text-[#0c0c4f]">{copy.levelGuide.trialTitle}</h3>
+              <p className="mt-4 leading-relaxed text-slate-700">{copy.levelGuide.trialText}</p>
+              <div className="mt-8">
+                <BookingButton
+                  label={copy.booking.trigger}
+                  preselect="trial"
+                  copy={copy.booking}
+                  email={LEGAL_INFO.email}
+                  className="rounded-lg bg-[#a8432f] px-6 py-3 font-semibold text-white hover:bg-[#8f3626]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="scroll-mt-24 bg-slate-50 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#0c0c4f] sm:text-4xl">{dict.pricing.heading}</h2>
