@@ -10,7 +10,7 @@ type ParallaxLayerProps = {
   children?: ReactNode;
 };
 
-const EASE = 0.1;
+const EASE = 0.22;
 
 export default function ParallaxLayer({ speed, maxShift = 0.2, className, style, children }: ParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
