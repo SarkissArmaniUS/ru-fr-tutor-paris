@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import BookingButton from "@/components/BookingButton";
+import ParallaxLayer from "@/components/ParallaxLayer";
 import JsonLd from "@/components/JsonLd";
 import LevelExplorer from "@/components/LevelExplorer";
 import { design } from "@/config/design";
@@ -48,15 +49,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   const priceText = LESSON_PRICE_EUR > 0 ? `${LESSON_PRICE_EUR} €` : dict.pricing.comingSoon;
 
-  const heroStyle: CSSProperties | undefined = design.withImages
-    ? {
-        backgroundImage:
-          "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }
-    : undefined;
+  const heroLayerStyle: CSSProperties = {
+    top: "-25%",
+    bottom: "-25%",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.55), rgba(12,12,79,0.55)), url(/images/hero.jpg)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
 
   const aboutStyle: CSSProperties | undefined = design.withImages
     ? {
@@ -66,24 +65,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
     : undefined;
 
-  const bandStyle: CSSProperties | undefined = design.withImages
-    ? {
-        backgroundImage: "linear-gradient(rgba(12,12,79,0.45), rgba(12,12,79,0.45)), url(/images/band.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }
-    : undefined;
+  const bandLayerStyle: CSSProperties = {
+    top: "-25%",
+    bottom: "-25%",
+    backgroundImage: "linear-gradient(rgba(12,12,79,0.45), rgba(12,12,79,0.45)), url(/images/band.jpg)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
 
   return (
     <main className="flex-1">
       <JsonLd data={organizationJsonLd} />
       <JsonLd data={faqJsonLd} />
 
-      <section
-        className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]"
-        style={heroStyle}
-      >
+      <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]">
+        {design.withImages && (
+          <ParallaxLayer speed={0.2} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
+        )}
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="rise max-w-3xl space-y-7">
             <p className="inline-flex items-center rounded-full border border-white/30 bg-white/90 px-5 py-2 text-sm font-medium text-slate-700 shadow-sm">
@@ -101,7 +99,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               />
             </div>
           </div>
-          <div className="rise relative w-full shrink-0 rounded-2xl bg-white p-5 text-slate-900 shadow-xl lg:w-80">
+          <ParallaxLayer speed={0.08} maxShift={0.1} className="w-full shrink-0 lg:w-80">
+            <div className="rise relative rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
             <span aria-hidden className="absolute right-5 top-5 h-3 w-3 rounded-full bg-emerald-400" />
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100">
@@ -125,7 +124,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <p className="text-lg font-bold leading-snug">{copy.replyCard.title}</p>
               </div>
             </div>
-          </div>
+            </div>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -208,7 +208,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {design.withImages && <div className="h-[60vh] min-h-[320px] bg-[#0c0c4f]" style={bandStyle} />}
+      {design.withImages && (
+        <div className="relative isolate h-[60vh] min-h-[320px] overflow-hidden bg-[#0c0c4f]">
+          <ParallaxLayer speed={0.2} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
+        </div>
+      )}
 
       <section id="contact" className="scroll-mt-24 bg-[#0c0c4f] px-6 py-20 text-white">
         <div className="mx-auto max-w-3xl text-center">
