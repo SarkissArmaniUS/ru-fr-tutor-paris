@@ -38,6 +38,7 @@ export interface ExtraCopy {
     teacher: string;
   };
   themeLabel: string;
+  replyCard: { label: string; title: string };
   topBar: {
     paris: string;
     local: string;
@@ -102,6 +103,7 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Professeur",
     },
     themeLabel: "Thème clair / sombre",
+    replyCard: { label: "Réservation en ligne", title: "Réponse dans la journée" },
     topBar: {
       paris: "Paris",
       local: "Mon heure",
@@ -205,6 +207,7 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Teacher",
     },
     themeLabel: "Light / dark theme",
+    replyCard: { label: "Book online", title: "We reply within the day" },
     topBar: {
       paris: "Paris",
       local: "My time",
@@ -308,6 +311,7 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Преподаватель",
     },
     themeLabel: "Светлая / тёмная тема",
+    replyCard: { label: "Запись онлайн", title: "Ответим в течение дня" },
     topBar: {
       paris: "Париж",
       local: "Мое время",
@@ -411,6 +415,7 @@ export const extra: Record<Locale, ExtraCopy> = {
       teacher: "Викладач",
     },
     themeLabel: "Світла / темна тема",
+    replyCard: { label: "Запис онлайн", title: "Відповімо протягом дня" },
     topBar: {
       paris: "Париж",
       local: "Мій час",

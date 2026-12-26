@@ -84,7 +84,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]"
         style={heroStyle}
       >
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="rise max-w-3xl space-y-7">
             <p className="inline-flex items-center rounded-full border border-white/30 bg-white/90 px-5 py-2 text-sm font-medium text-slate-700 shadow-sm">
               {copy.badge}
@@ -99,6 +99,31 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 email={LEGAL_INFO.email}
                 className="rounded-lg bg-white px-7 py-3 font-semibold text-[#0c0c4f] hover:bg-slate-100"
               />
+            </div>
+          </div>
+          <div className="rise relative w-full shrink-0 rounded-2xl bg-white p-5 text-slate-900 shadow-xl lg:w-80">
+            <span aria-hidden className="absolute right-5 top-5 h-3 w-3 rounded-full bg-emerald-400" />
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-100">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#8a6a2f"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M3 9h18M8 2v4M16 2v4" />
+                </svg>
+              </div>
+              <div className="min-w-0 pr-6">
+                <p className="text-sm text-slate-500">{copy.replyCard.label}</p>
+                <p className="text-lg font-bold leading-snug">{copy.replyCard.title}</p>
+              </div>
             </div>
           </div>
         </div>
