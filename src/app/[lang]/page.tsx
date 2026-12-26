@@ -80,7 +80,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]">
         {design.withImages && (
-          <ParallaxLayer speed={0.2} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
+          <ParallaxLayer speed={0.3} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
         )}
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="rise max-w-3xl space-y-7">
@@ -99,7 +99,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               />
             </div>
           </div>
-          <ParallaxLayer speed={0.08} maxShift={0.1} className="w-full shrink-0 lg:w-80">
+          <ParallaxLayer speed={0.25} maxShift={0.25} className="w-full shrink-0 lg:w-80">
             <div className="rise relative rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
             <span aria-hidden className="absolute right-5 top-5 h-3 w-3 rounded-full bg-emerald-400" />
             <div className="flex items-center gap-4">
@@ -251,7 +251,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {design.withImages && (
         <div className="relative isolate h-[60vh] min-h-[320px] overflow-hidden bg-[#0c0c4f]">
-          <ParallaxLayer speed={0.2} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
+          <ParallaxLayer speed={0.3} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
         </div>
       )}
 
