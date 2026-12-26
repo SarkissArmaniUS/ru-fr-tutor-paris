@@ -81,7 +81,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden bg-[#0c0c4f] pt-36 pb-20 text-white lg:min-h-[92vh]">
         {design.withImages && (
-          <ParallaxLayer speed={0.3} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={heroLayerStyle} />
         )}
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="rise max-w-3xl space-y-7">
@@ -252,7 +252,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {design.withImages && (
         <div className="relative isolate h-[60vh] min-h-[320px] overflow-hidden bg-[#0c0c4f]">
-          <ParallaxLayer speed={0.3} maxShift={0.2} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
+          <ParallaxLayer speed={0.3} maxShift={0.1} className="pointer-events-none absolute inset-x-0 -z-10" style={bandLayerStyle} />
         </div>
       )}
 

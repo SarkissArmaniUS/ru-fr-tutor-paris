@@ -77,7 +77,7 @@ export default function FloatingReplyCard({ label, title, closeLabel }: Floating
           aria-label={title}
           className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-xl"
         >
-          <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#a8432f]/40" />
+          <span aria-hidden className="absolute -inset-1 animate-pulse rounded-full bg-[#a8432f]/15" />
           <CalendarIcon />
           <span aria-hidden className="absolute right-1 top-1 h-3 w-3 rounded-full bg-emerald-400" />
         </button>
