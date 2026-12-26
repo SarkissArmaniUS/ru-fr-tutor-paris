@@ -96,6 +96,7 @@ export interface ExtraCopy {
     hint: string;
     play: string;
     playing: string;
+    cta: string;
     samples: Record<LevelCode, { sentence: string; note: string }>;
   };
 }
@@ -206,9 +207,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Bonjour, je souhaite réserver un cours :",
     },
     levelPreview: {
-      hint: "Cliquez sur un niveau pour écouter un exemple de phrase.",
+      hint: "Cliquez sur un niveau pour voir un exemple de phrase.",
       play: "Écouter la prononciation",
       playing: "Lecture…",
+      cta: "Cours d'essai",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Formule de politesse indispensable dans un café." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Le passé composé avec « être » pour les verbes de mouvement." },
@@ -324,9 +326,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Hello, I would like to book a lesson:",
     },
     levelPreview: {
-      hint: "Click a level to hear an example sentence.",
+      hint: "Click a level to see an example sentence.",
       play: "Listen to pronunciation",
       playing: "Playing…",
+      cta: "Trial lesson",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "An essential polite formula in a café." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé with « être » for verbs of movement." },
@@ -442,9 +445,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Здравствуйте! Хочу записаться на урок:",
     },
     levelPreview: {
-      hint: "Нажмите на уровень, чтобы услышать пример фразы.",
+      hint: "Нажмите на уровень, чтобы увидеть пример фразы.",
       play: "Послушать произношение",
       playing: "Воспроизведение…",
+      cta: "Пробный урок",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Важная вежливая формула в кафе." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé с « être » для глаголов движения." },
@@ -560,9 +564,10 @@ export const extra: Record<Locale, ExtraCopy> = {
       bodyIntro: "Вітаю! Хочу записатися на урок:",
     },
     levelPreview: {
-      hint: "Натисніть на рівень, щоб почути приклад фрази.",
+      hint: "Натисніть на рівень, щоб побачити приклад фрази.",
       play: "Послухати вимову",
       playing: "Відтворення…",
+      cta: "Пробний урок",
       samples: {
         A1: { sentence: "Bonjour, je voudrais un café, s'il vous plaît.", note: "Важлива ввічлива формула в кав'ярні." },
         A2: { sentence: "Hier, nous sommes allés au marché du quartier.", note: "Passé composé з « être » для дієслів руху." },
